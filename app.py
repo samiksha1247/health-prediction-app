@@ -34,6 +34,19 @@ def add_patient():
         haemoglobin = float(request.form['haemoglobin'])
         cholesterol = float(request.form['cholesterol'])
 
+        # Validation
+        if not (50 <= glucose <= 500):
+            flash("Glucose must be between 50 and 500 mg/dL", "danger")
+            return redirect('/add')
+
+        if not (5 <= haemoglobin <= 25):
+            flash("Haemoglobin must be between 5 and 25 g/dL", "danger")
+            return redirect('/add')
+
+        if not (50 <= cholesterol <= 500):
+            flash("Cholesterol must be between 50 and 500 mg/dL", "danger")
+            return redirect('/add')
+
         remarks = predict_health(
             glucose,
             haemoglobin,

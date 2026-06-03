@@ -25,6 +25,11 @@
             color:#0d6efd;
             font-weight:bold;
         }
+
+        .error{
+            color:red;
+            font-size:14px;
+        }
     </style>
 </head>
 <body>
@@ -39,22 +44,31 @@
 
         <form method="POST">
 
+            <!-- Full Name -->
             <div class="mb-3">
                 <label class="form-label">Full Name</label>
                 <input type="text"
                        name="fullname"
                        class="form-control"
+                       pattern="[A-Za-z ]{3,50}"
+                       minlength="3"
+                       maxlength="50"
+                       title="Name should contain only letters and spaces (3-50 characters)"
                        required>
             </div>
 
+            <!-- DOB -->
             <div class="mb-3">
                 <label class="form-label">Date of Birth</label>
                 <input type="date"
                        name="dob"
                        class="form-control"
+                       max=""
+                       id="dob"
                        required>
             </div>
 
+            <!-- Email -->
             <div class="mb-3">
                 <label class="form-label">Email Address</label>
                 <input type="email"
@@ -69,31 +83,49 @@
                 Blood Test Results
             </h5>
 
+            <!-- Glucose -->
             <div class="mb-3">
                 <label class="form-label">Glucose (mg/dL)</label>
                 <input type="number"
-                       step="0.01"
+                       step="1"
                        name="glucose"
                        class="form-control"
+                       min="50"
+                       max="500"
                        required>
+                <small class="text-muted">
+                    Enter value between 50 and 500
+                </small>
             </div>
 
+            <!-- Haemoglobin -->
             <div class="mb-3">
                 <label class="form-label">Haemoglobin (g/dL)</label>
                 <input type="number"
-                       step="0.01"
+                       step="1"
                        name="haemoglobin"
                        class="form-control"
+                       min="1"
+                       max="25"
                        required>
+                <small class="text-muted">
+                    Enter value between 5 and 25
+                </small>
             </div>
 
+            <!-- Cholesterol -->
             <div class="mb-3">
                 <label class="form-label">Cholesterol (mg/dL)</label>
                 <input type="number"
-                       step="0.01"
+                       step="1"
                        name="cholesterol"
                        class="form-control"
+                       min="50"
+                       max="500"
                        required>
+                <small class="text-muted">
+                    Enter value between 50 and 500
+                </small>
             </div>
 
             <div class="d-grid gap-2">
@@ -104,8 +136,8 @@
                 </button>
 
                 <a href="/" class="btn btn-primary">
-        Back To Home
-    </a>
+                    Back To Home
+                </a>
 
             </div>
 
@@ -114,6 +146,12 @@
     </div>
 
 </div>
+
+<script>
+    // Prevent future DOB selection
+    document.getElementById("dob").max =
+        new Date().toISOString().split("T")[0];
+</script>
 
 </body>
 </html>
